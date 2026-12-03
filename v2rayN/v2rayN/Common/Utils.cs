@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using Microsoft.Win32.TaskScheduler;
 using System.Collections.Specialized;
 using System.Diagnostics;
@@ -614,7 +614,7 @@ namespace v2rayN
                 string location = GetExePath();
                 if (blFull)
                 {
-                    return string.Format("v2rayN - V{0} - {1}",
+                    return string.Format("AetherRay Lite - V{0} - {1}",
                             FileVersionInfo.GetVersionInfo(location).FileVersion?.ToString(),
                             File.GetLastWriteTime(location).ToString("yyyy/MM/dd"));
                 }
@@ -870,19 +870,22 @@ namespace v2rayN
 
         public static string GetConfigPath(string filename = "")
         {
-            string _tempPath = Path.Combine(StartupPath(), "guiConfigs");
-            if (!Directory.Exists(_tempPath))
+            string configRoot = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "AetherRay Lite",
+                "guiConfigs");
+
+            if (!Directory.Exists(configRoot))
             {
-                Directory.CreateDirectory(_tempPath);
+                Directory.CreateDirectory(configRoot);
             }
+
             if (Utils.IsNullOrEmpty(filename))
             {
-                return _tempPath;
+                return configRoot;
             }
-            else
-            {
-                return Path.Combine(_tempPath, filename);
-            }
+
+            return Path.Combine(configRoot, filename);
         }
 
         public static string GetBinPath(string filename, string? coreType = null)

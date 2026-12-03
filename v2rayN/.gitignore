@@ -361,3 +361,25 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# AetherRay local backups and temporary build artifacts
+AetherRay-*-Backup-*/
+AetherRay_Theme_Backup_*/
+_UpdaterAuditBackup_*/
+_UpdaterFixBackup/
+
+# Backup files
+*.bak
+*.bak-*
+*.backup
+*.backup_*
+
+# Local audit output
+_UpdaterAuditReport.txt
+
+# Temporary packaging archives
+/v2rayN.zip
+/v2rayN.building.tmp.zip
+# Additional local backup files
+.gitignore.backup-*
+*.branding-backup
+*.before_restore

@@ -1,4 +1,4 @@
-using DynamicData;
+﻿using DynamicData;
 using DynamicData.Binding;
 using MaterialDesignColors;
 using MaterialDesignColors.ColorManipulation;
@@ -1483,7 +1483,34 @@ namespace v2rayN.ViewModels
                     string fileName = Utils.GetTempPath(Utils.GetDownloadFileName(msg));
                     string toPath = Utils.GetBinPath("", type.ToString());
 
-                    FileManager.ZipExtractToFile(fileName, toPath, _config.guiItem.ignoreGeoUpdateCore ? "geo" : "");
+                    if (!File.Exists(fileName) || new FileInfo(fileName).Length <= 0)
+                    {
+                        _noticeHandler?.SendMessage("核心更新失败：下载文件不存在或文件为空，已保留现场。");
+                        return;
+                    }
+
+                    if (!FileManager.ZipExtractToFile(fileName, toPath, _config.guiItem.ignoreGeoUpdateCore ? "geo" : ""))
+                    {
+                        _noticeHandler?.SendMessage("核心更新失败：ZIP 解压失败，已保留下载文件。");
+                        return;
+                    }
+
+                    bool coreExists = false;
+
+                    foreach (var coreName in LazyConfig.Instance.GetCoreInfo(type).coreExes)
+                    {
+                        if (File.Exists(Utils.GetBinPath($"{coreName}.exe", type.ToString())))
+                        {
+                            coreExists = true;
+                            break;
+                        }
+                    }
+
+                    if (!coreExists)
+                    {
+                        _noticeHandler?.SendMessage("核心更新失败：解压完成，但没有找到有效的核心 EXE 文件。");
+                        return;
+                    }
 
                     _noticeHandler?.SendMessage(ResUI.MsgUpdateV2rayCoreSuccessfullyMore);
 
@@ -1855,7 +1882,82 @@ namespace v2rayN.ViewModels
             theme.SetBaseTheme(isDarkTheme ? BaseTheme.Dark : BaseTheme.Light);
             _paletteHelper.SetTheme(theme);
 
-            Utils.SetDarkBorder(Application.Current.MainWindow, isDarkTheme);
+            var mainWindow = Application.Current?.MainWindow;
+
+            if (mainWindow != null)
+            {
+                var resources = mainWindow.Resources;
+
+                System.Action<string, string> setBrush = (key, value) =>
+                {
+                    resources[key] = new System.Windows.Media.SolidColorBrush(
+                        (System.Windows.Media.Color)
+                        System.Windows.Media.ColorConverter.ConvertFromString(value));
+                };
+
+                if (isDarkTheme)
+                {
+                    setBrush("AR.Window", "#07111F");
+                    setBrush("AR.Panel", "#0B1A2B");
+                    setBrush("AR.Panel2", "#10243A");
+                    setBrush("AR.Border", "#1C3B58");
+                    setBrush("AR.Text", "#DCEBFA");
+                    setBrush("AR.Muted", "#7895B2");
+                    setBrush("AR.Accent", "#39BFFF");
+                    setBrush("AR.AccentSoft", "#163B58");
+                    setBrush("AR.PanelAlt", "#0E2033");
+                    setBrush("AR.GridLine", "#17334D");
+                    setBrush("AR.HeaderText", "#8EDBFF");
+                    setBrush("AR.Hover", "#173B58");
+                    setBrush("AR.TextBright", "#EAF7FF");
+                    setBrush("AR.Pressed", "#205274");
+                    setBrush("AR.SidePanel", "#081625");
+                    setBrush("AR.SideHeader", "#123B59");
+                    setBrush("AR.SideAccent", "#67D4FF");
+                    setBrush("AR.SideMuted", "#6E91AD");
+                    setBrush("AR.SideDim", "#557994");
+                    setBrush("AR.SideButton", "#12314B");
+                    setBrush("AR.SideButtonText", "#E8F7FF");
+                    setBrush("AR.SideLink", "#91AFC6");
+                    setBrush("AR.SideButtonBorder", "#245579");
+                    setBrush("AR.SideHint", "#4E7897");
+                    setBrush("AR.RowHover", "#14314A");
+                    setBrush("AR.Selected", "#164B70");
+                    setBrush("AR.SelectedText", "#FFFFFF");
+                }
+                else
+                {
+                    setBrush("AR.Window", "#F3F7FB");
+                    setBrush("AR.Panel", "#FFFFFF");
+                    setBrush("AR.Panel2", "#EAF1F7");
+                    setBrush("AR.Border", "#D2DFEA");
+                    setBrush("AR.Text", "#203448");
+                    setBrush("AR.Muted", "#71869A");
+                    setBrush("AR.Accent", "#087FB5");
+                    setBrush("AR.AccentSoft", "#D9EFFA");
+                    setBrush("AR.PanelAlt", "#F4F7FA");
+                    setBrush("AR.GridLine", "#DCE5ED");
+                    setBrush("AR.HeaderText", "#0B344D");
+                    setBrush("AR.Hover", "#E5F2F9");
+                    setBrush("AR.TextBright", "#17364B");
+                    setBrush("AR.Pressed", "#CBE6F4");
+                    setBrush("AR.SidePanel", "#EDF3F8");
+                    setBrush("AR.SideHeader", "#DCEAF4");
+                    setBrush("AR.SideAccent", "#087FB5");
+                    setBrush("AR.SideMuted", "#62788C");
+                    setBrush("AR.SideDim", "#8094A5");
+                    setBrush("AR.SideButton", "#DCECF6");
+                    setBrush("AR.SideButtonText", "#17364B");
+                    setBrush("AR.SideLink", "#416B87");
+                    setBrush("AR.SideButtonBorder", "#B9D1E0");
+                    setBrush("AR.SideHint", "#59778D");
+                    setBrush("AR.RowHover", "#E7F2F8");
+                    setBrush("AR.Selected", "#CBE8F8");
+                    setBrush("AR.SelectedText", "#12354B");
+                }
+            }
+
+            Utils.SetDarkBorder(mainWindow, isDarkTheme);
         }
 
         public void ChangePrimaryColor(System.Windows.Media.Color color)

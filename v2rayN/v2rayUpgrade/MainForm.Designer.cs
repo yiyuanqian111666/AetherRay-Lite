@@ -1,4 +1,4 @@
-﻿namespace v2rayUpgrade
+namespace v2rayUpgrade
 {
     partial class MainForm
     {
@@ -67,7 +67,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(205, 15);
             this.label1.TabIndex = 8;
-            this.label1.Text = "升级成功后将自动重启v2rayN";
+            this.label1.Text = "升级成功后将自动重启 AetherRay Lite";
             // 
             // label2
             // 
@@ -77,7 +77,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(471, 15);
             this.label2.TabIndex = 9;
-            this.label2.Text = "v2rayN will restart automatically after successful upgrade";
+            this.label2.Text = "AetherRay Lite will restart automatically after successful upgrade";
             // 
             // MainForm
             // 
@@ -90,7 +90,7 @@
             this.Controls.Add(this.btnOK);
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "v2rayUpgrade";
+            this.Text = "AetherRay Lite Updater";
             this.ResumeLayout(false);
             this.PerformLayout();
 

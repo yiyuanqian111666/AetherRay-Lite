@@ -1,60 +1,63 @@
-name: release
+name: AetherRay Lite Build
 
 on:
   push:
-    branches: [ "master" ]
+    branches:
+      - aetherray-main
+      - master
   pull_request:
-    branches: [ "master" ]
+    branches:
+      - aetherray-main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    strategy:
-      matrix:
-        configuration: [Release]
-
-    runs-on: windows-latest 
-
+    name: Build Windows x64
+    runs-on: windows-latest
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-    # - name: 删除工作流运行
-    #   uses: Mattraks/delete-workflow-runs@v2
-    #   with:
-    #     token: ${{ github.token }}
-    #     repository: ${{ github.repository }}
-    #     retain_days: 0
-    #     keep_minimum_runs: 1
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
 
-    - name: Build
-      run:  cd v2rayN && 
-        .\build.ps1
-        
-    # - name: Package
-    #   shell: pwsh
-    #   run: |
-    #     7z a -mx9 ..\v2rayN.7z $env:Wap_Project_Directory
+      - name: Verify .NET SDK
+        shell: pwsh
+        run: dotnet --info
 
-    - name: Upload build artifacts
-      uses: actions/upload-artifact@v4
-      with:
-        name: v2rayN
-        path: |
-          .\v2rayN\v2rayN.zip
+      - name: Build AetherRay Lite
+        shell: pwsh
+        working-directory: v2rayN
+        run: .\build.ps1 -OutputPath .\bin\AetherRay-CI
 
-    # - name: Release
-    #   uses: softprops/action-gh-release@v1
-    #   env:
-    #       GITHUB_TOKEN: ${{ secrets.ACCESS_TOKEN }}
-    #   with:
-    #     prerelease: ${{ contains(github.ref, '-') }}
-    #     draft: false
-    #     files: |
-    #         .\v2rayN\v2rayN.zip
-    #     body: |
-    #         [![](https://img.shields.io/badge/Telegram-Channel-blue)](https://t.me/netch_channel) [![](https://img.shields.io/badge/Telegram-Group-green)](https://t.me/netch_group)
-    #         ## Changelogs
-    #         * This is an automated deployment of GitHub Actions, the change log should be updated manually soon
-            
-    #         ## 更新日志
-    #         * 这是 GitHub Actions 自动化部署，更新日志应该很快会手动更新
+      - name: Package and Verify
+        shell: pwsh
+        working-directory: v2rayN
+        run: |
+          .\Package-AetherRay.ps1 `
+            -PublishPath .\bin\AetherRay-CI `
+            -OutputZip .\AetherRay-Lite-windows-x64.zip
+
+      - name: Generate SHA256
+        shell: pwsh
+        working-directory: v2rayN
+        run: |
+          $hash = (Get-FileHash .\AetherRay-Lite-windows-x64.zip -Algorithm SHA256).Hash
+          "$hash  AetherRay-Lite-windows-x64.zip" |
+            Set-Content .\AetherRay-Lite-windows-x64.zip.sha256 -Encoding ASCII
+
+      - name: Upload AetherRay Lite Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AetherRay-Lite-windows-x64
+          path: |
+            v2rayN/AetherRay-Lite-windows-x64.zip
+            v2rayN/AetherRay-Lite-windows-x64.zip.sha256
+          if-no-files-found: error
+          retention-days: 14

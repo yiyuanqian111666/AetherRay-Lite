@@ -1,23 +1,71 @@
-# v2rayN
-A GUI client for Windows, support [Xray core](https://github.com/XTLS/Xray-core) and [v2fly core](https://github.com/v2fly/v2ray-core) and [others](https://github.com/2dust/v2rayN/wiki/List-of-supported-cores)
+# AetherRay Lite
 
+**A lightweight Windows proxy client with a water-shadow inspired interface.**
 
-[![GitHub commit activity](https://img.shields.io/github/commit-activity/m/2dust/v2rayN)](https://github.com/2dust/v2rayN/commits/master)
-[![CodeFactor](https://www.codefactor.io/repository/github/2dust/v2rayn/badge)](https://www.codefactor.io/repository/github/2dust/v2rayn)
-[![GitHub Releases](https://img.shields.io/github/downloads/2dust/v2rayN/latest/total?logo=github)](https://github.com/2dust/v2rayN/releases)
-[![Chat on Telegram](https://img.shields.io/badge/Chat%20on-Telegram-brightgreen.svg)](https://t.me/v2rayn)
+AetherRay Lite is a customized Windows GUI client based on
+[v2rayN](https://github.com/2dust/v2rayN), starting from upstream version 6.45.
 
+The project focuses on a clean, professional interface while retaining
+the underlying proxy client functionality.
 
-## How to use
-- If you are new to this, please download v2rayN-With-Core.zip from [releases](https://github.com/2dust/v2rayN/releases)
-- Otherwise please download v2rayN.zip (you will also need to download cores in the bin directory)
-- Run v2rayN.exe
+## Features
 
-## Requirements  
-- (6.35 and above)[Microsoft .NET 8.0 Desktop Runtime ](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
-- (6.33 and below)[Microsoft .NET 6.0 Desktop Runtime ](https://dotnet.microsoft.com/en-us/download/dotnet/6.0)
-- [Supported cores](https://github.com/2dust/v2rayN/wiki/List-of-supported-cores)
+- Water-shadow inspired interface design
+- Dark and light appearance
+- Node and subscription management inherited from the upstream project
+- Support for compatible proxy cores provided by the upstream project
+- Integrated update application
+- Windows desktop application
 
+> Features and compatibility may change as development continues.
+> Security-related update verification is being developed and should not
+> be considered complete until its implementation and release process
+> have been independently verified.
 
-## Telegram Channel
-[github_2dust](https://t.me/github_2dust)
+## Requirements
+
+- Windows 10 or later
+- Microsoft .NET 8 Desktop Runtime
+- Compatible proxy core files, where required
+
+.NET 8 Desktop Runtime:
+https://dotnet.microsoft.com/en-us/download/dotnet/8.0
+
+## Download
+
+Official AetherRay Lite releases:
+
+https://github.com/yiyuanqian111666/AetherRay-Lite/releases
+
+If no release is available yet, use the source code and build instructions
+after they have been verified.
+
+## Build from Source
+
+1. Install Visual Studio 2022 with the .NET desktop development workload.
+2. Install the .NET 8 SDK.
+3. Clone this repository.
+4. Open the solution in Visual Studio 2022.
+5. Restore NuGet packages and build the required projects.
+
+The repository's build scripts and workflows may be updated during development.
+
+## Upstream Project and License
+
+AetherRay Lite is based on the open-source project
+[v2rayN](https://github.com/2dust/v2rayN).
+
+The upstream project is licensed under the GNU General Public License v3.0.
+This repository retains the applicable upstream license and notices.
+
+- Upstream source: https://github.com/2dust/v2rayN
+- License: [GNU GPL v3.0](LICENSE)
+
+AetherRay Lite is an independent modified project and is not an official
+release of the upstream v2rayN project.
+
+## Disclaimer
+
+This software is provided "AS IS", without warranty of any kind.
+Users are responsible for complying with applicable laws and regulations
+when using the software.

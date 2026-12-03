@@ -1,4 +1,4 @@
-﻿using DynamicData;
+using DynamicData;
 using Splat;
 using System.Diagnostics;
 using System.IO;
@@ -48,21 +48,33 @@ namespace v2rayN.Handler
                     try
                     {
                         string fileName = Utils.GetTempPath(Utils.GetDownloadFileName(url));
-                        fileName = Utils.UrlEncode(fileName);
-                        Process process = new()
+                        if (!File.Exists(fileName))
                         {
-                            StartInfo = new ProcessStartInfo
-                            {
-                                FileName = "v2rayUpgrade.exe",
-                                Arguments = fileName.AppendQuotes(),
-                                WorkingDirectory = Utils.StartupPath()
-                            }
-                        };
-                        process.Start();
-                        if (process.Id > 0)
-                        {
-                            _updateFunc(true, "");
+                            throw new FileNotFoundException("Downloaded update archive was not found.", fileName);
                         }
+
+                        string updaterPath = Path.GetFullPath(Path.Combine(Utils.StartupPath(), "v2rayUpgrade.exe"));
+                        if (!File.Exists(updaterPath))
+                        {
+                            throw new FileNotFoundException("AetherRay Lite updater was not found.", updaterPath);
+                        }
+
+                        fileName = Utils.UrlEncode(Path.GetFullPath(fileName));
+                        ProcessStartInfo startInfo = new()
+                        {
+                            FileName = updaterPath,
+                            Arguments = fileName.AppendQuotes(),
+                            WorkingDirectory = Utils.StartupPath(),
+                            UseShellExecute = false
+                        };
+
+                        using Process process = new() { StartInfo = startInfo };
+                        if (!process.Start())
+                        {
+                            throw new InvalidOperationException("Failed to start AetherRay Lite updater.");
+                        }
+
+                        _updateFunc(true, "");
                     }
                     catch (Exception ex)
                     {
@@ -131,7 +143,7 @@ namespace v2rayN.Handler
             };
             downloadHandle.Error += (sender2, args) =>
             {
-                _updateFunc(true, args.GetException().Message);
+                _updateFunc(false, args.GetException().Message);
             };
 
             AbsoluteCompleted += (sender2, args) =>

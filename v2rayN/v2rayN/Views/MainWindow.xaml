@@ -1,4 +1,4 @@
-<reactiveui:ReactiveWindow
+﻿<reactiveui:ReactiveWindow
     x:Class="v2rayN.Views.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -12,16 +12,16 @@
     xmlns:resx="clr-namespace:v2rayN.Resx"
     xmlns:tb="clr-namespace:H.NotifyIcon;assembly=H.NotifyIcon.Wpf"
     xmlns:vms="clr-namespace:v2rayN.ViewModels"
-    Title="v2rayN"
-    Width="900"
-    Height="700"
-    MinWidth="900"
+    Title="AetherRay Lite"
+    Width="1180"
+    Height="780"
+    MinWidth="980"
     x:TypeArguments="vms:MainWindowViewModel"
-    Background="{DynamicResource MaterialDesignPaper}"
+    Background="{DynamicResource AR.Window}"
     FontFamily="{x:Static conv:MaterialDesignFonts.MyFont}"
     ShowInTaskbar="True"
     TextElement.FontFamily="{x:Static conv:MaterialDesignFonts.MyFont}"
-    TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+    TextElement.Foreground="{DynamicResource AR.Text}"
     TextOptions.TextFormattingMode="Display"
     TextOptions.TextRenderingMode="Auto"
     WindowStartupLocation="CenterScreen"
@@ -33,6 +33,87 @@
             </ResourceDictionary.MergedDictionaries>
             <BooleanToVisibilityConverter x:Key="BoolToVisConverter" />
             <conv:DelayColorConverter x:Key="DelayColorConverter" />
+            <!-- AetherRay Lite: deep-water glass visual theme -->
+            <SolidColorBrush x:Key="AR.Window" Color="#07111F" />
+            <SolidColorBrush x:Key="AR.Panel" Color="#0B1A2B" />
+            <SolidColorBrush x:Key="AR.Panel2" Color="#10243A" />
+            <SolidColorBrush x:Key="AR.Border" Color="#1C3B58" />
+            <SolidColorBrush x:Key="AR.Text" Color="#DCEBFA" />
+            <SolidColorBrush x:Key="AR.Muted" Color="#7895B2" />
+            <SolidColorBrush x:Key="AR.Accent" Color="#39BFFF" />
+            <SolidColorBrush x:Key="AR.AccentSoft" Color="#163B58" />
+            <SolidColorBrush x:Key="AR.PanelAlt" Color="#0E2033" />
+            <SolidColorBrush x:Key="AR.GridLine" Color="#17334D" />
+            <SolidColorBrush x:Key="AR.HeaderText" Color="#8EDBFF" />
+            <SolidColorBrush x:Key="AR.Hover" Color="#173B58" />
+            <SolidColorBrush x:Key="AR.TextBright" Color="#EAF7FF" />
+            <SolidColorBrush x:Key="AR.Pressed" Color="#205274" />
+            <SolidColorBrush x:Key="AR.SidePanel" Color="#081625" />
+            <SolidColorBrush x:Key="AR.SideHeader" Color="#123B59" />
+            <SolidColorBrush x:Key="AR.SideAccent" Color="#67D4FF" />
+            <SolidColorBrush x:Key="AR.SideMuted" Color="#6E91AD" />
+            <SolidColorBrush x:Key="AR.SideDim" Color="#557994" />
+            <SolidColorBrush x:Key="AR.SideButton" Color="#12314B" />
+            <SolidColorBrush x:Key="AR.SideButtonText" Color="#E8F7FF" />
+            <SolidColorBrush x:Key="AR.SideLink" Color="#91AFC6" />
+            <SolidColorBrush x:Key="AR.SideButtonBorder" Color="#245579" />
+            <SolidColorBrush x:Key="AR.SideHint" Color="#4E7897" />
+            <SolidColorBrush x:Key="AR.RowHover" Color="#14314A" />
+            <SolidColorBrush x:Key="AR.Selected" Color="#164B70" />
+            <SolidColorBrush x:Key="AR.SelectedText" Color="#FFFFFF" />
+            <Style TargetType="{x:Type TextBlock}">
+                <Setter Property="Foreground" Value="{StaticResource AR.Text}" />
+            </Style>
+            <Style TargetType="{x:Type DataGrid}">
+                <Setter Property="Background" Value="{StaticResource AR.Panel}" />
+                <Setter Property="Foreground" Value="{StaticResource AR.Text}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AR.Border}" />
+                <Setter Property="RowBackground" Value="{DynamicResource AR.Panel}" />
+                <Setter Property="AlternatingRowBackground" Value="{DynamicResource AR.PanelAlt}" />
+                <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource AR.GridLine}" />
+                <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource AR.GridLine}" />
+                <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            </Style>
+            <Style TargetType="{x:Type DataGridColumnHeader}">
+                <Setter Property="Background" Value="{DynamicResource AR.Panel2}" />
+                <Setter Property="Foreground" Value="{DynamicResource AR.HeaderText}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource AR.Border}" />
+                <Setter Property="Padding" Value="10,9" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <Style TargetType="{x:Type DataGridRow}">
+                <Setter Property="MinHeight" Value="34" />
+                <Setter Property="Foreground" Value="{DynamicResource AR.Text}" />
+            </Style>
+
+            <Style TargetType="Button" x:Key="AetherNavButton">
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="NavBorder" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="NavBorder" Property="Background" Value="{DynamicResource AR.Hover}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource AR.TextBright}" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="NavBorder" Property="Background" Value="{DynamicResource AR.Pressed}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.55" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
         </ResourceDictionary>
     </Window.Resources>
 
@@ -42,7 +123,71 @@
         SnackbarMessageQueue="{Binding ElementName=MainSnackbar, Path=MessageQueue}"
         Style="{StaticResource MaterialDesignEmbeddedDialogHost}">
         <Grid>
-            <DockPanel>
+            <DockPanel Background="{DynamicResource AR.Window}">
+
+            <Border
+                Width="174"
+                DockPanel.Dock="Left"
+                Background="{DynamicResource AR.SidePanel}"
+                BorderBrush="{DynamicResource AR.GridLine}"
+                BorderThickness="0,0,1,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="20,24,16,22">
+                        <Border Width="34" Height="34" CornerRadius="11"
+                                HorizontalAlignment="Left" Background="{DynamicResource AR.SideHeader}">
+                            <TextBlock Text="A" FontSize="21" FontWeight="Bold"
+                                       Foreground="{DynamicResource AR.SideAccent}" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="AETHERRAY" Margin="0,13,0,0"
+                                   FontSize="17" FontWeight="Bold" Foreground="{DynamicResource AR.TextBright}"
+                                   />
+                        <TextBlock Text="L I T E   /   NETWORK" Margin="0,4,0,0"
+                                   FontSize="9" Foreground="{DynamicResource AR.SideMuted}" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Margin="12,12,12,0">
+                        <TextBlock Text="WORKSPACE" Margin="10,0,0,12"
+                                   FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource AR.SideDim}" />
+                        <Button Style="{StaticResource AetherNavButton}" x:Name="navNodes" Content="◈   节点管理"
+                                Click="NavNodes_Click" Height="42" Margin="0,0,0,6"
+                                Padding="12,0" HorizontalContentAlignment="Left"
+                                Background="{DynamicResource AR.SideButton}" Foreground="{DynamicResource AR.SideButtonText}"
+                                BorderBrush="{DynamicResource AR.SideButtonBorder}" BorderThickness="1"
+                                FontSize="13" FontWeight="SemiBold" />
+                        <Button Style="{StaticResource AetherNavButton}" x:Name="navSubscriptions" Content="▤   订阅管理"
+                                Click="NavSubscriptions_Click" Height="42" Margin="0,0,0,6"
+                                Padding="12,0" HorizontalContentAlignment="Left"
+                                Background="Transparent" Foreground="{DynamicResource AR.SideLink}"
+                                BorderBrush="Transparent" BorderThickness="1"
+                                FontSize="13" />
+                        <Button Style="{StaticResource AetherNavButton}" x:Name="navSettings" Content="⚙   连接设置"
+                                Click="NavSettings_Click" Height="42" Margin="0,0,0,6"
+                                Padding="12,0" HorizontalContentAlignment="Left"
+                                Background="Transparent" Foreground="{DynamicResource AR.SideLink}"
+                                BorderBrush="Transparent" BorderThickness="1"
+                                FontSize="13" />
+                        <Button Style="{StaticResource AetherNavButton}" x:Name="navAbout" Content="ⓘ   系统与关于"
+                                Click="NavAbout_Click" Height="42"
+                                Padding="12,0" HorizontalContentAlignment="Left"
+                                Background="Transparent" Foreground="{DynamicResource AR.SideLink}"
+                                BorderBrush="Transparent" BorderThickness="1"
+                                FontSize="13" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="2" Margin="18,0,16,22">
+                        <Border Height="1" Background="{DynamicResource AR.GridLine}" Margin="0,0,0,14" />
+                        <TextBlock Text="WATER-SHADOW UI" FontSize="9"
+                                   Foreground="{DynamicResource AR.SideHint}" />
+                        <TextBlock Text="SECURE  •  PRIVATE  •  FAST" Margin="0,5,0,0"
+                                   FontSize="8" Foreground="{DynamicResource AR.SideDim}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
                 <ToolBarTray DockPanel.Dock="Top">
                     <ToolBar
                         HorizontalAlignment="Center"
@@ -404,7 +549,7 @@
                         </materialDesign:PopupBox>
                     </ToolBar>
                 </ToolBarTray>
-                <WrapPanel Margin="2" DockPanel.Dock="Top">
+                <WrapPanel Margin="12,10" DockPanel.Dock="Top">
                     <ListBox
                         x:Name="lstGroup"
                         MaxHeight="120"
@@ -454,7 +599,7 @@
                 </WrapPanel>
 
                 <materialDesign:ColorZone
-                    Height="50"
+                    Height="58"
                     DockPanel.Dock="Bottom"
                     Mode="Standard">
                     <DockPanel>
@@ -532,28 +677,36 @@
                     </DockPanel>
                 </materialDesign:ColorZone>
 
-                <Grid x:Name="gridMain">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="1*" />
-                        <RowDefinition Height="10" />
-                        <RowDefinition Height="1*" />
-                    </Grid.RowDefinitions>
-                    <DataGrid
-                        x:Name="lstProfiles"
-                        Grid.Row="0"
-                        materialDesign:DataGridAssist.CellPadding="2,2"
-                        AutoGenerateColumns="False"
-                        BorderThickness="1"
-                        CanUserAddRows="False"
-                        CanUserResizeRows="False"
-                        CanUserSortColumns="False"
-                        EnableRowVirtualization="True"
-                        Focusable="True"
-                        GridLinesVisibility="All"
-                        HeadersVisibility="All"
-                        IsReadOnly="True"
-                        RowHeaderWidth="40"
-                        Style="{StaticResource DefDataGrid}">
+                <Grid x:Name="gridMain" Background="{DynamicResource AR.Window}">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="1*" />
+        <RowDefinition Height="10" />
+        <RowDefinition Height="1*" />
+    </Grid.RowDefinitions>
+
+    <DataGrid
+        x:Name="lstProfiles"
+        Grid.Row="0"
+        materialDesign:DataGridAssist.CellPadding="8,5"
+        AutoGenerateColumns="False"
+        Background="{DynamicResource AR.Panel}"
+        Foreground="{DynamicResource AR.Text}"
+        BorderBrush="{DynamicResource AR.Border}"
+        BorderThickness="1"
+        RowBackground="{DynamicResource AR.Panel}"
+        AlternatingRowBackground="{DynamicResource AR.PanelAlt}"
+        HorizontalGridLinesBrush="{DynamicResource AR.Border}"
+        VerticalGridLinesBrush="{DynamicResource AR.Border}"
+        CanUserAddRows="False"
+        CanUserResizeRows="False"
+        CanUserSortColumns="False"
+        EnableRowVirtualization="True"
+        Focusable="True"
+        GridLinesVisibility="Horizontal"
+        HeadersVisibility="All"
+        IsReadOnly="True"
+        RowHeaderWidth="40"
+        Style="{StaticResource DefDataGrid}">
                         <DataGrid.InputBindings>
                             <KeyBinding Command="ApplicationCommands.NotACommand" Gesture="Ctrl+C" />
                             <KeyBinding Command="ApplicationCommands.NotACommand" Gesture="Ctrl+V" />
@@ -665,25 +818,84 @@
                             </ContextMenu>
                         </DataGrid.ContextMenu>
                         <DataGrid.Resources>
-                            <Style BasedOn="{StaticResource MaterialDesignDataGridRow}" TargetType="DataGridRow">
-                                <EventSetter Event="MouseDoubleClick" Handler="LstProfiles_MouseDoubleClick" />
-                            </Style>
-                            <Style BasedOn="{StaticResource MaterialDesignDataGridColumnHeader}" TargetType="DataGridColumnHeader">
-                                <EventSetter Event="Click" Handler="LstProfiles_ColumnHeader_Click" />
-                            </Style>
 
-                            <Style BasedOn="{StaticResource MaterialDesignDataGridCell}" TargetType="DataGridCell">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding isActive}" Value="True">
-                                        <Setter Property="Background" Value="{DynamicResource MaterialDesign.Brush.Primary.Light}" />
-                                        <Setter Property="Foreground" Value="Black" />
-                                        <Setter Property="BorderBrush" Value="{DynamicResource MaterialDesign.Brush.Primary.Light}" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </DataGrid.Resources>
-                        <DataGrid.Columns>
 
+
+
+    <!-- 节点行：深蓝水影风格 -->
+    <Style
+        BasedOn="{StaticResource MaterialDesignDataGridRow}"
+        TargetType="{x:Type DataGridRow}">
+
+        <Setter Property="MinHeight" Value="38" />
+        <Setter Property="Foreground" Value="{DynamicResource AR.Text}" />
+        <Setter Property="Background" Value="{DynamicResource AR.Panel}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AR.Border}" />
+
+        <EventSetter
+            Event="MouseDoubleClick"
+            Handler="LstProfiles_MouseDoubleClick" />
+
+        <Style.Triggers>
+
+            <!-- 鼠标悬停 -->
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource AR.RowHover}" />
+            </Trigger>
+
+            <!-- 选中节点 -->
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="{DynamicResource AR.Selected}" />
+                <Setter Property="Foreground" Value="{DynamicResource AR.SelectedText}" />
+            </Trigger>
+
+        </Style.Triggers>
+    </Style>
+
+    <!-- 表头：科技蓝 -->
+    <Style
+        BasedOn="{StaticResource MaterialDesignDataGridColumnHeader}"
+        TargetType="{x:Type DataGridColumnHeader}">
+
+        <Setter Property="Background" Value="{DynamicResource AR.Panel2}" />
+        <Setter Property="Foreground" Value="{DynamicResource AR.HeaderText}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AR.Border}" />
+        <Setter Property="BorderThickness" Value="0,0,1,1" />
+        <Setter Property="Padding" Value="10,9" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+
+        <EventSetter
+            Event="Click"
+            Handler="LstProfiles_ColumnHeader_Click" />
+
+    </Style>
+
+    <!-- 单元格：深色玻璃 -->
+    <Style
+        BasedOn="{StaticResource MaterialDesignDataGridCell}"
+        TargetType="{x:Type DataGridCell}">
+
+        <Setter Property="Foreground" Value="{DynamicResource AR.Text}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AR.Border}" />
+        <Setter Property="BorderThickness" Value="0,0,1,1" />
+        <Setter Property="Padding" Value="6,3" />
+
+        <Style.Triggers>
+
+            <!-- 当前正在使用的节点 -->
+            <DataTrigger Binding="{Binding isActive}" Value="True">
+                <Setter Property="Background" Value="{DynamicResource AR.Selected}" />
+                <Setter Property="Foreground" Value="{DynamicResource AR.SelectedText}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource AR.Accent}" />
+            </DataTrigger>
+
+        </Style.Triggers>
+    </Style>
+
+</DataGrid.Resources>
+
+                            <DataGrid.Columns>
                             <base:MyDGTextColumn
                                 Width="80"
                                 Binding="{Binding configType}"

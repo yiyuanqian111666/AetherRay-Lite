@@ -118,64 +118,106 @@ namespace v2rayN
             downloadOpt = null;
         }
 
-        public async Task DownloadFileAsync(IWebProxy? webProxy, string url, string fileName, IProgress<double> progress, int timeout)
+
+public async Task DownloadFileAsync(IWebProxy? webProxy, string url, string fileName, IProgress<double> progress, int timeout)
+{
+    if (Utils.IsNullOrEmpty(url))
+    {
+        throw new ArgumentNullException(nameof(url));
+    }
+
+    if (Utils.IsNullOrEmpty(fileName))
+    {
+        throw new ArgumentNullException(nameof(fileName));
+    }
+
+    if (timeout <= 0 || timeout > int.MaxValue / 1000)
+    {
+        throw new ArgumentOutOfRangeException(nameof(timeout));
+    }
+
+    var fullPath = Path.GetFullPath(fileName);
+    var directory = Path.GetDirectoryName(fullPath);
+
+    if (string.IsNullOrEmpty(directory) || !Directory.Exists(directory))
+    {
+        throw new DirectoryNotFoundException("Download destination directory does not exist.");
+    }
+
+    var temporaryFile = Path.Combine(
+        directory,
+        "." + Path.GetFileName(fullPath) + "." + Guid.NewGuid().ToString("N") + ".part");
+
+    var timeoutMilliseconds = checked(timeout * 1000);
+
+    var downloadOpt = new DownloadConfiguration()
+    {
+        Timeout = timeoutMilliseconds,
+        MaxTryAgainOnFailover = 2,
+        RequestConfiguration =
         {
-            if (Utils.IsNullOrEmpty(url))
-            {
-                throw new ArgumentNullException(nameof(url));
-            }
-            if (Utils.IsNullOrEmpty(fileName))
-            {
-                throw new ArgumentNullException(nameof(fileName));
-            }
-            if (File.Exists(fileName))
-            {
-                File.Delete(fileName);
-            }
-
-            var downloadOpt = new DownloadConfiguration()
-            {
-                Timeout = timeout * 1000,
-                MaxTryAgainOnFailover = 2,
-                RequestConfiguration =
-                {
-                    Timeout= timeout * 1000,
-                    Proxy = webProxy
-                }
-            };
-
-            var progressPercentage = 0;
-            var hasValue = false;
-            using var downloader = new DownloadService(downloadOpt);
-            downloader.DownloadStarted += (sender, value) =>
-            {
-                progress?.Report(0);
-            };
-            downloader.DownloadProgressChanged += (sender, value) =>
-            {
-                hasValue = true;
-                var percent = (int)value.ProgressPercentage;//   Convert.ToInt32((totalRead * 1d) / (total * 1d) * 100);
-                if (progressPercentage != percent && percent % 10 == 0)
-                {
-                    progressPercentage = percent;
-                    progress.Report(percent);
-                }
-            };
-            downloader.DownloadFileCompleted += (sender, value) =>
-            {
-                if (progress != null)
-                {
-                    if (hasValue && value.Error == null)
-                    {
-                        progress.Report(101);
-                    }
-                }
-            };
-
-            using var cts = new CancellationTokenSource();
-            await downloader.DownloadFileTaskAsync(url, fileName, cts.Token).WaitAsync(TimeSpan.FromSeconds(timeout), cts.Token);
-
-            downloadOpt = null;
+            Timeout = timeoutMilliseconds,
+            Proxy = webProxy
         }
+    };
+
+    var lastReportedPercent = -1;
+
+    try
+    {
+        using var downloader = new DownloadService(downloadOpt);
+
+        downloader.DownloadStarted += (sender, value) =>
+        {
+            progress?.Report(0);
+        };
+
+        downloader.DownloadProgressChanged += (sender, value) =>
+        {
+            var percent = Math.Clamp((int)value.ProgressPercentage, 0, 99);
+
+            if (percent % 10 == 0 && percent > lastReportedPercent)
+            {
+                lastReportedPercent = percent;
+                progress?.Report(percent);
+            }
+        };
+
+        using var cts = new CancellationTokenSource();
+        cts.CancelAfter(TimeSpan.FromSeconds(timeout));
+
+        try
+        {
+            await downloader.DownloadFileTaskAsync(url, temporaryFile, cts.Token);
+        }
+        catch (OperationCanceledException ex) when (cts.IsCancellationRequested)
+        {
+            throw new TimeoutException("Download timed out.", ex);
+        }
+
+        if (!File.Exists(temporaryFile))
+        {
+            throw new IOException("Download completed but the temporary file was not created.");
+        }
+
+        File.Move(temporaryFile, fullPath, true);
+
+        progress?.Report(101);
+    }
+    finally
+    {
+        try
+        {
+            if (File.Exists(temporaryFile))
+            {
+                File.Delete(temporaryFile);
+            }
+        }
+        catch
+        {
+            // Do not replace the original download exception.
+        }
+    }
+}
     }
 }

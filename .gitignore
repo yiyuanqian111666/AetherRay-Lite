@@ -17,3 +17,27 @@
 /v2rayN/v2rayUpgrade/obj/
 *.user
 /.vs/v2rayN
+
+# AetherRay local-only files
+/backup/
+# Local .gitignore backups
+/.gitignore.backup-*
+# Local README backups
+/README.md.backup-*
+
+# AetherRay local audit exclusions
+# Local-only backup snapshots
+**/*.backup-*
+**/*.bak
+**/*.bak-*
+**/*.before-*
+
+# Local generated release package
+/v2rayN/AetherRay-Lite-windows-x64.zip
+
+# Local UI structure audit dump
+/v2rayN/AetherRay-UI-Structure.txt
+
+# Accidental terminal output file
+/ource?
+/ource

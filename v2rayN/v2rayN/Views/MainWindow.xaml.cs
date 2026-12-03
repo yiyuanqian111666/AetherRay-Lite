@@ -658,5 +658,57 @@ namespace v2rayN.Views
         }
 
         #endregion Drag and Drop
+
+                // ================= AetherRay Lite 导航事件 =================
+
+        /// <summary>
+        /// 节点管理导航
+        /// </summary>
+        private void NavNodes_Click(object sender, RoutedEventArgs e)
+        {
+            lstProfiles.Focus();
+        }
+
+        /// <summary>
+        /// 订阅管理导航
+        /// </summary>
+        private void NavSubscriptions_Click(object sender, RoutedEventArgs e)
+        {
+            var command = menuSubSetting.Command;
+            var parameter = menuSubSetting.CommandParameter;
+
+            if (command?.CanExecute(parameter) == true)
+            {
+                command.Execute(parameter);
+            }
+        }
+
+        /// <summary>
+        /// 连接设置导航
+        /// </summary>
+        private void NavSettings_Click(object sender, RoutedEventArgs e)
+        {
+            var command = menuOptionSetting.Command;
+            var parameter = menuOptionSetting.CommandParameter;
+
+            if (command?.CanExecute(parameter) == true)
+            {
+                command.Execute(parameter);
+            }
+        }
+
+        /// <summary>
+        /// 关于 AetherRay Lite
+        /// </summary>
+        private void NavAbout_Click(object sender, RoutedEventArgs e)
+        {
+            var aboutWindow = new AboutWindow
+            {
+                Owner = this
+            };
+
+            aboutWindow.ShowDialog();
+        }
+
     }
 }

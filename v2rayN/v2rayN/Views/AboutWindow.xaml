@@ -1,0 +1,140 @@
+﻿<Window x:Class="v2rayN.Views.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AetherRay Lite — About &amp; Disclaimer"
+        Width="780" Height="720"
+        MinWidth="620" MinHeight="520"
+        WindowStartupLocation="CenterOwner"
+        Background="#071827"
+        Foreground="#E8F4FC"
+        FontFamily="Segoe UI"
+        ResizeMode="CanResize">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+            <TextBlock Text="AETHERRAY LITE"
+                       FontSize="25" FontWeight="Bold"
+                       Foreground="#DDF5FF"/>
+            <TextBlock Text="WATER-SHADOW EDITION  /  ABOUT &amp; DISCLAIMER"
+                       Margin="1,5,0,0" FontSize="10"
+                       Foreground="#62C9E8"/>
+            <TextBlock Text="关于与免责声明"
+                       Margin="0,15,0,0" FontSize="19"
+                       FontWeight="SemiBold"/>
+            <TextBlock Text="请在使用本软件前阅读以下内容。"
+                       Margin="0,5,0,0" FontSize="12"
+                       Foreground="#9DB8CA"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+
+                <Border Background="#10283B" BorderBrush="#28516B"
+                        BorderThickness="1" CornerRadius="9"
+                        Padding="17" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="中文免责声明"
+                                   FontSize="16" FontWeight="Bold"
+                                   Foreground="#75D9F3" Margin="0,0,0,12"/>
+                        <TextBlock Text="1. 项目性质"
+                                   FontWeight="Bold" Margin="0,0,0,5"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#D1E1EC"
+                                   Text="AetherRay Lite 是基于 v2rayN 项目进行修改、定制和二次开发的独立衍生软件。AetherRay Lite 并非 v2rayN 官方产品，也不代表 v2rayN 原作者或其维护团队。"/>
+
+                        <TextBlock Text="2. 商标、版权与许可证"
+                                   FontWeight="Bold" Margin="0,13,0,5"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#D1E1EC"
+                                   Text="v2rayN 的名称、标识及其原始代码的权利归各自权利人所有。AetherRay Lite 的名称、界面设计、品牌素材及独立开发或修改的部分，其权利归相应权利人所有。上游代码及第三方组件仍受其各自许可证约束。本声明不改变或取代任何适用的开源许可证，包括 GPLv3。"/>
+
+                        <TextBlock Text="3. 软件使用与责任"
+                                   FontWeight="Bold" Margin="0,13,0,5"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#D1E1EC"
+                                   Text="本软件按现状提供。在适用法律允许的范围内，开发者不对软件的可用性、准确性、安全性、稳定性、兼容性或特定用途适用性作出明示或默示保证。用户应自行了解并遵守所在地适用法律法规，并对自己的使用行为及其后果承担责任。"/>
+
+                        <TextBlock Text="4. 更新风险提示"
+                                   FontWeight="Bold" Margin="0,13,0,5"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#D1E1EC"
+                                   Text="AetherRay Lite 与原版 v2rayN 并非同一发行产品。使用原版 v2rayN 的更新包或更新渠道，可能覆盖本软件的品牌标识、界面定制及专属功能。请仅使用明确适用于 AetherRay Lite 的专用更新包。"/>
+
+                        <TextBlock Text="5. 第三方组件"
+                                   FontWeight="Bold" Margin="0,13,0,5"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#D1E1EC"
+                                   Text="本软件可能包含或依赖第三方开源软件及组件。相关组件的版权、许可条件和使用义务仍以其各自许可证及声明为准。用户和发行者均应遵守适用许可证要求。"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#10283B" BorderBrush="#28516B"
+                        BorderThickness="1" CornerRadius="9"
+                        Padding="17" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="English Disclaimer"
+                                   FontSize="16" FontWeight="Bold"
+                                   Foreground="#75D9F3" Margin="0,0,0,12"/>
+
+                        <TextBlock Text="1. Project Status"
+                                   FontWeight="Bold" Margin="0,0,0,5"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#D1E1EC"
+                                   Text="AetherRay Lite is an independent derivative software project based on v2rayN, with modifications, customization and additional development. It is not an official v2rayN product and is not affiliated with or endorsed by the original v2rayN authors or maintainers."/>
+
+                        <TextBlock Text="2. Trademarks, Copyright and Licenses"
+                                   FontWeight="Bold" Margin="0,13,0,5"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#D1E1EC"
+                                   Text="The v2rayN name, logos and original source code remain the property of their respective rights holders. Rights in the AetherRay Lite name, interface designs, branding assets and independently developed or modified portions belong to their respective rights holders. Upstream code and third-party components remain subject to their own licenses. This disclaimer does not replace or override any applicable open-source license, including GPLv3."/>
+
+                        <TextBlock Text="3. Use and Responsibility"
+                                   FontWeight="Bold" Margin="0,13,0,5"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#D1E1EC"
+                                   Text="This software is provided on an as-is basis. To the extent permitted by applicable law, no express or implied warranties are made regarding availability, accuracy, security, stability, compatibility or fitness for a particular purpose. Users are responsible for understanding and complying with applicable laws and regulations in their jurisdictions, and for their own use of the software."/>
+
+                        <TextBlock Text="4. Update Warning"
+                                   FontWeight="Bold" Margin="0,13,0,5"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#D1E1EC"
+                                   Text="AetherRay Lite and the original v2rayN are separate distributions. Using the original v2rayN update package or update channel may overwrite AetherRay Lite branding, interface customizations and exclusive features. Only use update packages explicitly intended for AetherRay Lite."/>
+
+                        <TextBlock Text="5. Third-Party Components"
+                                   FontWeight="Bold" Margin="0,13,0,5"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="#D1E1EC"
+                                   Text="This software may include or depend on third-party open-source software and components. Their copyrights, license terms and obligations remain governed by their respective licenses and notices. All applicable license requirements must be respected."/>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="本声明不排除或限制适用法律规定不得排除或限制的责任。"
+                           TextWrapping="Wrap" Foreground="#91AFC1"
+                           FontSize="11" Margin="2,2,2,5"/>
+                <TextBlock Text="This disclaimer does not exclude or limit liability where such exclusion or limitation is prohibited by applicable law."
+                           TextWrapping="Wrap" Foreground="#91AFC1"
+                           FontSize="11" Margin="2,0,2,12"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="#0D2233"
+                CornerRadius="8" Padding="12" Margin="0,16,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="AetherRay Lite"
+                               FontWeight="SemiBold" Foreground="#DDF5FF"/>
+                    <TextBlock Text="Water-Shadow Edition"
+                               FontSize="10" Foreground="#83A8BD"
+                               Margin="0,3,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="关闭  /  Close"
+                        Width="120" Height="36"
+                        Click="CloseButton_Click"
+                        Background="#15506B" Foreground="White"
+                        BorderBrush="#3287A7" BorderThickness="1"
+                        Cursor="Hand"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
